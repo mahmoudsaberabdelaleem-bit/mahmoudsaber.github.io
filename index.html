@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- ✅ SEO & Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI automation | Mahmoud Saber - مهندس أتمتة ذكية</title>
+    <meta name="description" content="Hi, I'm Mahmoud — an automation engineer and AI workflow designer. I help businesses save time by building custom automations using ChatGPT, Make, and Zapier.">
+    <meta name="keywords" content="automation, make.com, zapier, openai, google workspace, مهندس أتمتة, n8n, telegram bot, ai workflows">
+    <meta name="author" content="Mahmoud Saber">
+    <meta property="og:title" content="AI automation | Mahmoud Saber">
+    <meta property="og:description" content="Automation engineer and AI workflow designer - turning ideas into automated systems">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/0a192f/64ffda?text=AI+Automation+Solutions">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- ✅ Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- ✅ Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mahmoud Saber",
+        "jobTitle": "Automation Engineer & AI Workflow Designer",
+        "url": "https://aiflowengineer.github.io",
+        "sameAs": [
+            "https://www.fiverr.com/aiflowengineeer",
+            "https://wa.me/201069609878"
+        ],
+        "knowsAbout": ["Automation", "Make.com", "Zapier", "OpenAI", "Google Workspace", "Telegram Bots", "AI Workflows"],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Service",
+            "email": "iselamed77@gmail.com",
+            "telephone": "+201069609878",
+            "url": "https://wa.me/201069609878"
+        }
+    }
+    </script>
+    
+    <style>
+        /* ✅ CSS Variables - براندنج احترافي */
+        :root {
+            --primary-color: #0a192f;
+            --secondary-color: #64ffda;
+            --accent-color: #ff2a6d;
+            --text-light: #ccd6f6;
+            --text-dark: #8892b0;
+            --bg-light: #112240;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #020c1b 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ✅ Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-circle {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--bg-light);
+            border-top-color: var(--secondary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ✅ Header مع انيميشن */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .logo::before {
+            content: "⚡";
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ✅ Hero Section مع موجات 3D */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        /* ✅ موجات 3D خلفية */
+        .ai-waves {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .wave {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 500px;
+            height: 500px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: wave 4s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            animation-delay: 1s;
+            width: 600px;
+            height: 600px;
+        }
+
+        .wave:nth-child(3) {
+            animation-delay: 2s;
+            width: 700px;
+            height: 700px;
+        }
+
+        @keyframes wave {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+            animation: fadeInUp 1s ease;
+            background: linear-gradient(45deg, var(--secondary-color), #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.7s both;
+            flex-wrap: wrap;
+        }
+
+        /* ✅ Buttons مع هوفر */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: width 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(100, 255, 218, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #52e3c2;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe5a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* ✅ About Me Section */
+        .about-section {
+            background: var(--bg-light);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(100, 255, 218, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-icons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .icon-box {
+            background: rgba(100, 255, 218, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .icon-box:hover {
+            transform: translateY(-5px);
+            background: rgba(100, 255, 218, 0.1);
+            border-color: var(--secondary-color);
+        }
+
+        .icon-box i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .icon-box:hover i {
+            transform: scale(1.2);
+        }
+
+        .icon-box h4 {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* ✅ Sections */
+        section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ✅ Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-light);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--secondary-color);
+            box-shadow: 0 20px 50px rgba(100, 255, 218, 0.2);
+        }
+
+        .project-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-color), #ff5e7d);
+        }
+
+        .project-header h3 {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--secondary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .status {
+            font-weight: bold;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .status.active {
+            background: rgba(0, 255, 0, 0.1);
+            color: #00ff00;
+        }
+
+        .status.completed {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .status.experimental {
+            background: rgba(255, 42, 109, 0.1);
+            color: var(--accent-color);
+        }
+
+        /* ✅ Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary-color);
+        }
+
+        .contact-item a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .contact-item a:hover {
+            color: var(--white);
+        }
+
+        /* ✅ Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+            color: var(--text-dark);
+        }
+
+        /* ✅ Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: var(--shadow);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: var(--white);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        /* ✅ Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ✅ Loading Animation -->
+    <div class="loader" id="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- ✅ Header -->
+    <header id="header">
+        <nav class="container">
+            <a href="#home" class="logo">⚡ AiFlowEngineer</a>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">عني</a></li>
+                <li><a href="#skills">المهارات</a></li>
+                <li><a href="#portfolio">المشاريع</a></li>
+                <li><a href="#contact">تواصل معي</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ✅ Hero Section مع موجات 3D -->
+    <section id="home" class="hero">
+        <div class="ai-waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1>Mahmoud Saber - مهندس أتمتة ذكية</h1>
+            <p class="subtitle">AI automation & Workflow Designer</p>
+            <p>أربط بين الأدوات المختلفة (Make / Zapier / OpenAI / Google Workspace) لبناء أنظمة مؤتمتة توفر الوقت وتزيد الإنتاجية</p>
+            
+            <div class="cta-buttons">
+                <a href="#portfolio" class="btn btn-primary">📊 عرض المشاريع</a>
+                <a href="https://www.fiverr.com/aiflowengineeer?public_mode=true" target="_blank" class="btn btn-secondary">💼 Fiverr</a>
+                <a href="https://wa.me/201069609878" target="_blank" class="btn btn-whatsapp">📱 واتساب: 01069609878</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ About Me Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">👨‍💻 عني</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Hi, I'm Mahmoud</h3>
+                    <p>An automation engineer and AI workflow designer. I help businesses save time by building custom automations using ChatGPT, Make (Integromat), and Zapier.</p>
+                    <p>From smart email replies to data syncing and dashboards, I deliver clean and reliable solutions that reduce repetitive work and boost productivity.</p>
+                    <p>My expertise spans across automation platforms, AI integrations, API connections, and social media systems.</p>
+                </div>
+                
+                <div class="about-icons">
+                    <div class="icon-box">
+                        <i class="fas fa-robot"></i>
+                        <h4>OpenAI / ChatGPT</h4>
+                    </div>
+                    <div class="icon-box">
+                        <i class="fas fa-cogs"></i>
+                        <h4>Make.com</h4>
+                    </div>
+                    <div class="icon-box">
+                        <i class="fas fa-bolt"></i>
+                        <h4>Zapier</h4>
+                    </div>
+                    <div class="icon-box">
+                        <i class="fas fa-database"></i>
+                        <h4>Google Workspace</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">🛠️ المهارات الأساسية</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🧩 Automation Platforms</h3>
+                    <ul>
+                        <li>Make (Integromat) - Expert Level</li>
+                        <li>Zapier - Advanced</li>
+                        <li>n8n - Intermediate</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>🤖 AI Integrations</h3>
+                    <ul>
+                        <li>OpenAI / ChatGPT API</li>
+                        <li>Claude API</li>
+                        <li>HuggingFace Models</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>📊 Data & APIs</h3>
+                    <ul>
+                        <li>Google Sheets API & Apps Script</li>
+                        <li>Webhooks & REST APIs</li>
+                        <li>JSON & Data Parsing</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>📱 Social Media Systems</h3>
+                    <ul>
+                        <li>Facebook Graph API</li>
+                        <li>LinkedIn API</li>
+                        <li>Telegram Bots</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ Portfolio Section (5 مشاريع) -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">🚀 المشاريع</h2>
+            <div class="portfolio-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-header"><h3>📤 Telegram → Google Sheets → Facebook</h3></div>
+                    <div class="project-body">
+                        <p>نظام أوتوميشن ذكي ينشر تلقائيًا من تيليجرام إلى فيسبوك مع توثيق المحتوى داخل Google Sheets وتحديث الحالة بعد النشر.</p>
+                        <div class="project-meta">
+                            <span class="tag">Telegram Bot</span>
+                            <span class="tag">Facebook API</span>
+                            <span class="tag">Make</span>
+                        </div>
+                        <div class="status active">✅ نشط - نوفمبر 2025</div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-header"><h3>🎨 AI Content Generator + Auto Designer</h3></div>
+                    <div class="project-body">
+                        <p>نظام يولّد محتوى مكتوب بصوت الذكاء الاصطناعي ثم يصمم له صورة تلقائيًا باستخدام Lucidpic API وCanva Integration.</p>
+                        <div class="project-meta">
+                            <span class="tag">ChatGPT</span>
+                            <span class="tag">Lucidpic API</span>
+                            <span class="tag">Canva</span>
+                        </div>
+                        <div class="status experimental">🧪 تجريبي - قريبًا</div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-header"><h3>🧠 Kids Zone Auto Poster</h3></div>
+                    <div class="project-body">
+                        <p>نظام نشر تلقائي لمحتوى الأطفال (كتب وصور تعليمية) باستخدام Make وGoogle Sheets وOpenAI API.</p>
+                        <div class="project-meta">
+                            <span class="tag">OpenAI API</span>
+                            <span class="tag">Make</span>
+                            <span class="tag">Facebook Pages</span>
+                        </div>
+                        <div class="status completed">✅ مكتمل</div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-header"><h3>📞 CRM Automation System</h3></div>
+                    <div class="project-body">
+                        <p>نظام متكامل لإدارة علاقات العملاء يربط بين Google Sheets, Gmail, وCalendar لإرسال تذكيرات تلقائية وتتبع التفاعلات.</p>
+                        <div class="project-meta">
+                            <span class="tag">Google Sheets API</span>
+                            <span class="tag">Gmail API</span>
+                            <span class="tag">Make</span>
+                        </div>
+                        <div class="status completed">✅ مكتمل - أكتوبر 2025</div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card">
+                    <div class="project-header"><h3>📧 Email Marketing Automation</h3></div>
+                    <div class="project-body">
+                        <p>نظام ذكي لإرسال حملات بريدية مخصصة تلقائيًا بناءً على سلوك المستخدمين، مع تتبع الفتح والنقر وتحليل الأداء.</p>
+                        <div class="project-meta">
+                            <span class="tag">SendGrid API</span>
+                            <span class="tag">Google Analytics</span>
+                            <span class="tag">Zapier</span>
+                        </div>
+                        <div class="status active">✅ نشط - سبتمبر 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">📞 تواصل معي</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3>📧 البريد الإلكتروني</h3>
+                    <a href="mailto:iselamed77@gmail.com" target="_blank">iselamed77@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <h3>💼 Fiverr Profile</h3>
+                    <a href="https://www.fiverr.com/aiflowengineeer?public_mode=true" target="_blank">fiverr.com/aiflowengineeer</a>
+                </div>
+                <div class="contact-item">
+                    <h3>📱 واتساب</h3>
+                    <a href="https://wa.me/201069609878" target="_blank">01069609878</a>
+                </div>
+                <div class="contact-item">
+                    <h3>🌐 Notion Portfolio</h3>
+                    <a href="https://www.notion.so/AiFlowEngineer-Automation-Portfolio-2a61af80f4be806090a9fc8b080917e2?source=copy_link" target="_blank">Notion Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Mahmoud Saber - AiFlowEngineer. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- ✅ Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script>
+        // ✅ Hide loading animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // ✅ Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ✅ Section animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ✅ Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ✅ Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
